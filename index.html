@@ -4,201 +4,311 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>သူငယ်ချင်းလေးအတွက် ❤️</title>
+<title>For Someone Special 💜</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;
- display:flex;justify-content:center;align-items:center;
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
  padding:18px;
  font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+ background:linear-gradient(135deg,#10152f,#27245b,#51447d,#192d48);
  background-size:300% 300%;
- animation:bg 9s infinite alternate;
+ animation:bg 12s ease infinite;
+ color:white;
 }
+
 @keyframes bg{
  0%{background-position:0% 50%}
- 100%{background-position:100% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
 }
+
 .card{
- width:100%;max-width:420px;
- padding:25px 20px;
- border-radius:25px;
- background:rgba(255,255,255,.88);
- box-shadow:0 15px 45px #7c356655;
+ width:100%;
+ max-width:430px;
+ padding:27px 20px;
+ border-radius:28px;
  text-align:center;
+ background:rgba(255,255,255,.10);
+ border:1px solid rgba(255,255,255,.25);
+ box-shadow:0 20px 60px #0006;
+ backdrop-filter:blur(15px);
 }
-h2{color:#e84393}
+
+h2{
+ color:#f5d98b;
+ font-size:25px;
+ margin:5px 0 20px;
+}
+
 #progress{
- color:#d63384;font-weight:bold;
- margin-bottom:15px;
+ color:#e4d6ff;
+ font-size:15px;
+ font-weight:bold;
+ margin-bottom:22px;
 }
+
+.bar{
+ width:100%;
+ height:7px;
+ background:#ffffff25;
+ border-radius:20px;
+ overflow:hidden;
+ margin-bottom:25px;
+}
+
+#barFill{
+ width:10%;
+ height:100%;
+ background:linear-gradient(90deg,#c7a6ff,#f5d98b);
+ transition:width .4s;
+}
+
 #question{
- min-height:95px;
- display:flex;align-items:center;justify-content:center;
- font-size:23px;font-weight:bold;
- color:#a83270;
- line-height:1.7;
+ min-height:120px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#fff;
+ font-size:22px;
+ font-weight:bold;
+ line-height:1.8;
 }
+
 #arena{
  position:relative;
- width:100%;height:175px;
+ width:100%;
+ height:145px;
  margin-top:15px;
- border:2px dashed #f19ac2;
- border-radius:18px;
+ border:1px dashed #cbb8ff;
+ border-radius:20px;
+ background:#ffffff0b;
  overflow:hidden;
- background:#fff5fa;
 }
+
 button{
- border:0;border-radius:30px;
- padding:13px 17px;
- font-size:16px;font-weight:bold;
+ position:absolute;
+ width:43%;
+ max-width:160px;
+ min-width:115px;
+ padding:14px 8px;
+ border:0;
+ border-radius:30px;
+ font-size:16px;
+ font-weight:bold;
  cursor:pointer;
- white-space:nowrap;
- box-shadow:0 4px 10px #0002;
+ box-shadow:0 5px 18px #0004;
+ transition:left .25s,top .25s,transform .2s;
 }
+
+button:active{
+ transform:scale(.94);
+}
+
 #yesBtn{
- position:absolute;
- left:8%;top:65px;
- background:#ff69a6;color:white;
+ background:linear-gradient(135deg,#f6df9c,#d5b45e);
+ color:#282044;
 }
+
 #noBtn{
- position:absolute;
- right:8%;top:65px;
- background:#eee;color:#a83270;
+ background:linear-gradient(135deg,#c9b5ff,#8973d4);
+ color:#211b46;
 }
+
 #message{
  display:none;
  margin-top:20px;
- color:#d63384;
+ color:#f5d98b;
  font-size:20px;
- line-height:1.8;
+ line-height:1.9;
  font-weight:bold;
 }
-.small{color:#b66b91;font-size:13px}
+
+.small{
+ color:#d5c9ef;
+ font-size:13px;
+ margin-top:22px;
+}
+
+.heart{
+ position:fixed;
+ bottom:-30px;
+ font-size:20px;
+ opacity:.7;
+ animation:floatUp 8s linear infinite;
+ pointer-events:none;
+}
+
+@keyframes floatUp{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
+}
 </style>
 </head>
 
 <body>
+
 <div class="card">
- <h2>💗 အချစ်စမ်းသပ်ပွဲ 💗</h2>
+
+ <h2>✦ For Someone Special ✦</h2>
+
  <div id="progress">အဆင့် ၁ / ၁၀</div>
- <div id="question">ငါ့ကို သတိရတတ်လား။ 🥺</div>
+
+ <div class="bar">
+  <div id="barFill"></div>
+ </div>
+
+ <div id="question">
+  မင်းကို မေးစရာလေးတစ်ခုရှိတယ်။ ဖြေပေးမလား။ 🥺
+ </div>
 
  <div id="arena">
-  <button id="yesBtn">သတိရတာပေါ့ ❤️</button>
-  <button id="noBtn">နည်းနည်းပဲ 🙈</button>
+  <button id="yesBtn">YES ❤️</button>
+  <button id="noBtn">NO 🙈</button>
  </div>
 
  <div id="message"></div>
- <p class="small">မေးခွန်းလေးတွေကို ဖြေပေးနော် 💕</p>
+
+ <p class="small">A little question for you... ✨</p>
+
 </div>
 
 <script>
+
 const questions=[
- ["ငါ့ကို သတိရတတ်လား။ 🥺","သတိရတာပေါ့ ❤️","နည်းနည်းပဲ 🙈"],
- ["ငါစိတ်ညစ်နေတဲ့အချိန် အနားမှာရှိပေးမလား။ 🥹","ရှိပေးမှာပေါ့ 🫶","အလုပ်များနေတယ် 🤣"],
- ["ငါ့ဆီက ချစ်စရာစာလေးရရင် ပြုံးမိလား။ 💌","ပြုံးမိတာပေါ့ 😍","မဖတ်ဘူး 😝"],
- ["ငါနဲ့အတူ အမှတ်တရဓာတ်ပုံ ရိုက်မလား။ 📸","ရိုက်မယ် ❤️","ရှက်တယ် 🙈"],
- ["ငါ့ကို တစ်သက်လုံး သူငယ်ချင်းအဖြစ် ထားမှာလား။ 🥺","တစ်သက်လုံးပေါ့ ❤️","စဉ်းစားဦးမယ် 😆"],
- ["ငါနဲ့အတူ မိုးရွာတဲ့နေ့ လမ်းလျှောက်မလား။ 🌧️","လျှောက်မယ် 🥰","ထီးမပါဘူး 🤣"],
- ["ငါက မင်းအတွက် အရေးပါတဲ့သူလား။ ❤️","အရမ်းအရေးပါတယ် 🫶","နည်းနည်းပါပဲ 😜"],
- ["ငါနဲ့အတူ အနာဂတ်အထိ အမှတ်တရတွေ ဖန်တီးမလား။ 🌷","ဖန်တီးမယ် 💕","မသိသေးဘူး 🙈"],
- ["ငါ့အတွက် ဆုတစ်ခုတောင်းပေးရမယ်ဆို ဘာတောင်းပေးမလဲ။ 🥹","အမြဲပျော်ရွှင်ပါစေ ❤️","ချမ်းသာပါစေ 💰"],
- ["ငါ့လို သူငယ်ချင်းမျိုး ထပ်လိုချင်သေးလား။ 🥺","ဒီတစ်ယောက်ပဲ ❤️","နောက်တစ်ယောက်လည်းလိုတယ် 🤣"]
+ "မင်းကို မေးစရာလေးတစ်ခုရှိတယ်။ ဖြေပေးမလား။ 🥺",
+
+ "မင်းနဲ့စကားပြောရတဲ့အချိန်တွေက ငါ့အတွက် ပျော်စရာကောင်းတယ်ဆိုတာ သိလား။ 😊",
+
+ "မင်းဆီက Message လေးတစ်ခုရရင် ငါပြုံးမိတတ်တယ်။ အဲ့ဒါ ဘာကြောင့်လဲလို့ ထင်လဲ။ 🙈",
+
+ "မင်းနဲ့စကားမပြောရတဲ့နေ့တွေဆို တစ်ခုခုလိုနေသလို ခံစားရတယ်။ 🥹",
+
+ "တစ်ခါတလေ မင်းကို သူငယ်ချင်းထက် ပိုပြီး ချစ်မိနေပြီလားလို့ ကိုယ့်ကိုယ်ကို မေးမိတယ်။ 💗",
+
+ "မင်းပျော်နေတဲ့အချိန်မှာ အတူရယ်မောပေးချင်တယ်။ မင်းဝမ်းနည်းနေတဲ့အချိန်မှာလည်း အနားမှာရှိပေးချင်တယ်။ မင်းရဲ့နေ့ရက်တိုင်းမှာ ငါလည်း အရေးပါတဲ့သူလေးတစ်ယောက် ဖြစ်ချင်တယ်။ ❤️",
+
+ "မင်းဘေးမှာ အမြဲရှိပေးပြီး ပျော်ရွှင်မှုတွေ မျှဝေပေးချင်တယ်။ အဲ့လိုလူတစ်ယောက်ကို မင်းလက်ခံနိုင်မလား။ 🥺",
+
+ "ငါ မင်းကို သာမန်သူငယ်ချင်းတစ်ယောက်လိုပဲ မမြင်တော့ဘူးဆိုရင် မင်း ဘယ်လိုထင်မလဲ။ 💞",
+
+ "ငါ့ရင်ထဲမှာ မင်းအတွက် အထူးနေရာလေးတစ်ခု ရှိနေပြီ။ မင်းကို ရိုးရိုးသားသား ရင်ဖွင့်ချင်တယ်။ 🌹",
+
+ "ငါ့ရဲ့ချစ်သူလေး ဖြစ်ပေးနိုင်မလား။ 🥺💍"
 ];
 
 let step=0;
-const arena=document.getElementById("arena");
+
 const yes=document.getElementById("yesBtn");
 const no=document.getElementById("noBtn");
+const arena=document.getElementById("arena");
 const question=document.getElementById("question");
 const progress=document.getElementById("progress");
+const barFill=document.getElementById("barFill");
 const message=document.getElementById("message");
 
-function place(btn,x,y){
- const maxX=arena.clientWidth-btn.offsetWidth;
- const maxY=arena.clientHeight-btn.offsetHeight;
- btn.style.left=Math.max(0,Math.min(x,maxX))+"px";
- btn.style.top=Math.max(0,Math.min(y,maxY))+"px";
- btn.style.right="auto";
+let yesX=0;
+let noX=0;
+let buttonY=48;
+
+function setPositions(){
+ const width=arena.clientWidth;
+ const buttonWidth=yes.offsetWidth;
+
+ yesX=width*.06;
+ noX=width-buttonWidth-width*.06;
+
+ buttonY=(arena.clientHeight-yes.offsetHeight)/2;
+
+ yes.style.left=yesX+"px";
+ yes.style.top=buttonY+"px";
+
+ no.style.left=noX+"px";
+ no.style.top=buttonY+"px";
 }
 
-function moveButton(btn){
- const maxX=Math.max(0,arena.clientWidth-btn.offsetWidth);
- const maxY=Math.max(0,arena.clientHeight-btn.offsetHeight);
- const x=Math.random()*maxX;
- const y=Math.random()*maxY;
- place(btn,x,y);
+function swapButtons(){
+ let temp=yesX;
+ yesX=noX;
+ noX=temp;
+
+ yes.style.left=yesX+"px";
+ no.style.left=noX+"px";
 }
 
-function setup(){
- const q=questions[step];
+function showQuestion(){
+ question.textContent=questions[step];
+
  progress.textContent="အဆင့် "+(step+1)+" / ၁၀";
- question.textContent=q[0];
- yes.textContent=q[1];
- no.textContent=q[2];
+ barFill.style.width=((step+1)*10)+"%";
 
- yes.style.display="block";
- no.style.display="block";
+ yes.textContent="YES ❤️";
+ no.textContent="NO 🙈";
 
- yes.onclick=next;
- no.onclick=()=>{
-  if(step===9) return;
-  moveButton(no);
- };
+ setPositions();
+}
 
- yes.onpointerenter=null;
- yes.onpointerdown=null;
+no.onclick=function(){
+ swapButtons();
+};
 
- no.onpointerenter=null;
- no.onpointerdown=null;
-
- place(yes,arena.clientWidth*.08,65);
- place(no,arena.clientWidth-no.offsetWidth-arena.clientWidth*.08,65);
-
- if(step===9){
-  yes.onclick=null;
-  yes.onpointerenter=()=>moveButton(yes);
-  yes.onpointerdown=(e)=>{
-   e.preventDefault();
-   moveButton(yes);
-  };
-  yes.style.touchAction="none";
-  no.onclick=finish;
+yes.onclick=function(){
+ if(step<9){
+  step++;
+  showQuestion();
  }else{
-  yes.style.touchAction="auto";
- }
-}
-
-function next(){
- step++;
- if(step>=10){
   finish();
-  return;
  }
- setup();
-}
+};
 
 function finish(){
  arena.style.display="none";
- progress.textContent="အဆင့် ၁၀ / ၁၀ ပြီးပါပြီ 💝";
- question.textContent="🎉 အားလုံးဖြေပြီးပြီ 🎉";
+ progress.textContent="အဆင့် ၁၀ / ၁၀ ပြီးပါပြီ 💜";
+ barFill.style.width="100%";
+
+ question.textContent="ဒီအဖြေက ငါ့အတွက် အိပ်မက်လေးတစ်ခုပါ။ 🥹";
+
  message.style.display="block";
  message.innerHTML=
- "ဟားဟား… 🤣❤️<br>"+
- "မင်းကို စနောက်တာပါကွာ။<br>"+
- "မင်းလို သူငယ်ချင်းလေး ရှိနေတာကိုပဲ<br>"+
- "ကျေးဇူးတင်ပါတယ်။ 💗<br><br>"+
- "အမြဲပျော်ရွှင်နေပါစေနော် 🌷";
+ "မင်းကို တကယ်ချစ်မိနေပြီ။ ❤️<br><br>"+
+ "ငါ့ရဲ့ချစ်သူလေး ဖြစ်ပေးနိုင်မလား။ 💍<br><br>"+
+ "မင်းရဲ့အဖြေကို ဘယ်လိုပဲဖြစ်ဖြစ်<br>"+
+ "လေးစားပြီး လက်ခံပေးပါမယ်။<br><br>"+
+ "မင်းကို အမြဲတန်ဖိုးထားနေမယ့်သူလေးပါ။ 💜";
 }
 
 window.addEventListener("resize",()=>{
- if(arena.style.display!=="none") setup();
+ if(arena.style.display!=="none"){
+  setPositions();
+ }
 });
 
-setup();
+// Floating hearts
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.textContent=["💜","✨","🤍","💫"][Math.floor(Math.random()*4)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),10000);
+}
+
+setInterval(createHeart,900);
+
+showQuestion();
+
 </script>
+
 </body>
 </html>
+
