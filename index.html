@@ -4,91 +4,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For မမယွန်း ❤️</title>
+<title>Friendship Challenge ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg,#ffd1dc,#ff9aaf,#ffc3a0);
-  font-family: sans-serif;
-  overflow: hidden;
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:linear-gradient(135deg,#160c38,#54256f,#b43e80,#312b82);
+  background-size:300% 300%;
+  animation:bg 10s ease infinite;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
 }
 
-.card {
-  width: 90%;
-  max-width: 430px;
-  padding: 35px 20px;
-  border-radius: 25px;
-  background: white;
-  box-shadow: 0 10px 35px #c65a7a55;
-  text-align: center;
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
 }
 
-.heart {
-  font-size: 55px;
-  animation: beat 1s infinite;
+.card{
+  width:100%;
+  max-width:430px;
+  padding:28px 20px;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:28px;
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(15px);
+  box-shadow:0 15px 50px rgba(0,0,0,.35);
+  text-align:center;
+  position:relative;
+  z-index:2;
 }
 
-@keyframes beat {
-  50% { transform: scale(1.2); }
+.tag{
+  color:#ffd7fa;
+  font-size:12px;
+  letter-spacing:3px;
 }
 
-h2 {
-  color: #e84370;
-  font-size: 23px;
-  line-height: 1.8;
-  min-height: 120px;
+h1{
+  font-size:26px;
+  margin:12px 0;
+  text-shadow:0 3px 15px #ff70d0;
 }
 
-.buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  margin-top: 25px;
-  min-height: 100px;
+.progress{
+  display:flex;
+  gap:7px;
+  margin:25px 0;
 }
 
-button {
-  border: none;
-  border-radius: 30px;
-  padding: 14px 25px;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  touch-action: none;
+.progress span{
+  height:6px;
+  flex:1;
+  border-radius:10px;
+  background:rgba(255,255,255,.2);
 }
 
-#yes {
-  background: #ff4f81;
-  color: white;
-  transition: font-size .2s, padding .2s;
-  position: relative;
-  z-index: 2;
+.progress span.active{
+  background:#ff8bd8;
+  box-shadow:0 0 12px #ff8bd8;
 }
 
-#no {
-  background: #ddd;
-  color: #555;
-  position: relative;
-  z-index: 5;
+.message{
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  line-height:1.8;
+  padding:10px;
+  font-weight:bold;
 }
 
-#no.running {
-  position: fixed;
+.buttons{
+  position:relative;
+  height:65px;
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
 }
 
-#final {
-  display: none;
-  color: #e84370;
-  font-size: 23px;
-  line-height: 1.9;
+button{
+  border:none;
+  border-radius:40px;
+  padding:14px 18px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 18px rgba(0,0,0,.25);
+  white-space:nowrap;
+  touch-action:manipulation;
+}
+
+.yes{
+  background:linear-gradient(135deg,#ff78c9,#ff3d83);
+  color:white;
+  min-width:135px;
+}
+
+.no{
+  background:linear-gradient(135deg,#fff,#e5d9ff);
+  color:#552d78;
+  min-width:135px;
+}
+
+#noBtn{
+  position:relative;
+  z-index:20;
+  touch-action:none;
+}
+
+#yesBtn{
+  position:relative;
+  z-index:5;
+}
+
+.decor{
+  position:fixed;
+  font-size:25px;
+  opacity:.7;
+  animation:float 5s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-25px) rotate(15deg)}
+}
+
+.final{
+  font-size:27px;
+  line-height:1.9;
+  animation:pop .8s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.reset{
+  background:white;
+  color:#7c348b;
+  margin-top:25px;
 }
 
 </style>
@@ -96,100 +165,171 @@ button {
 
 <body>
 
-<div class="card">
-  <div class="heart">💗</div>
+<div class="decor" style="top:8%;left:8%">💗</div>
+<div class="decor" style="top:15%;right:10%">✨</div>
+<div class="decor" style="bottom:12%;left:12%">🌸</div>
+<div class="decor" style="bottom:10%;right:9%">💖</div>
+<div class="decor" style="top:48%;left:3%">⭐</div>
+<div class="decor" style="top:65%;right:4%">💕</div>
 
-  <h2 id="question"></h2>
+<div class="card" id="game">
+
+  <div class="tag">SPECIAL FRIENDSHIP GAME</div>
+  <h1>သူငယ်ချင်း စိန်ခေါ်ပွဲ ❤️</h1>
+
+  <div class="progress" id="progress">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="message" id="message">
+    ငါတို့နှစ်ယောက် ခင်လာတာ ကြာပြီနော်။ ဟုတ်တယ်မလား။
+  </div>
 
   <div class="buttons" id="buttons">
-    <button id="yes">YES ❤️</button>
-    <button id="no">NO 🙈</button>
+    <button class="yes" id="yesBtn">ဟုတ်တယ် ❤️</button>
+    <button class="no" id="noBtn">မဟုတ်ဘူး 🙈</button>
   </div>
 
-  <div id="final">
-    🎉💖🎉<br>
-    မမယွန်းရေ...<br>
-    ကျွန်တော့်ချစ်သူလေး ဖြစ်ပေးလို့
-    ကျေးဇူးတင်ပါတယ်။ 🥰<br>
-    မမကို အမြဲတမ်း တန်ဖိုးထားပြီး
-    အရမ်းချစ်သွားမယ်နော်။ ❤️
-  </div>
 </div>
 
 <script>
-const stages = [
-  "မမယွန်းရေ... မမအတွက် ပြောစရာလေးတစ်ခုရှိတယ်။ နားထောင်ပေးမလားဟင် 🥺",
-  "မမနဲ့ စကားပြောရတိုင်း ကျွန်တော် အရမ်းပျော်တယ်။ မမကို တွေ့တိုင်း ရင်ခုန်မိတယ်။ 💓",
-  "တကယ်တော့ ကျွန်တော် မမယွန်းကို ချစ်နေမိပြီ။ ❤️",
-  "မမယွန်း ကျွန်တော့်ချစ်သူလေး ဖြစ်ပေးနိုင်မလား။ 🥺",
-  "အတူတူ ပျော်ရွှင်စရာနေ့ရက်လေးတွေ ဖန်တီးကြမယ်နော်။ 💕",
-  "မမယွန်းရေ... ကျွန်တော် မမကို အရမ်းချစ်တယ်။ အမြဲတမ်း တန်ဖိုးထားပေးမယ်နော်။ 💗"
+const stages=[
+ {
+  message:"ငါတို့နှစ်ယောက် ခင်လာတာ ကြာပြီနော်။ ဟုတ်တယ်မလား။",
+  yes:"ဟုတ်တယ် ❤️",
+  no:"မဟုတ်ဘူး 🙈"
+ },
+ {
+  message:"ဒါဆို သူငယ်ချင်းဖြစ်တာ ကြာပြီဆိုတဲ့ အထိမ်းအမှတ်နဲ့ ငါနဲ့ ဖင်ခံပါလားကွာ။ 😈",
+  yes:"ခံမယ် ❤️",
+  no:"မခံဘူး 🙈"
+ },
+ {
+  message:"အခုခံမလား နောက်မှခံမလားကွာ။ 🤣",
+  yes:"ခံမယ် ❤️",
+  no:"မခံဘူး 🙈"
+ },
+ {
+  message:"အဲ့ဒါဆို ငါလာပြီကွာ… 🤣",
+  yes:"ပြေးမယ် 🏃",
+  no:"မပြေးဘူး 😈"
+ }
 ];
 
-let current = 0;
-let yesSize = 18;
-let dodgeCount = 0;
+let current=0;
 
-const question = document.getElementById("question");
-const yes = document.getElementById("yes");
-const no = document.getElementById("no");
-const buttons = document.getElementById("buttons");
-const final = document.getElementById("final");
+const message=document.getElementById("message");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const progress=document.getElementById("progress");
+const game=document.getElementById("game");
 
-function showStage() {
-  question.textContent = stages[current];
-  dodgeCount = 0;
+function moveButton(btn){
+  const margin=12;
+  const maxX=window.innerWidth-btn.offsetWidth-margin;
+  const maxY=window.innerHeight-btn.offsetHeight-margin;
 
-  no.classList.remove("running");
-  no.style.left = "";
-  no.style.top = "";
+  const x=margin+Math.random()*Math.max(0,maxX-margin);
+  const y=margin+Math.random()*Math.max(0,maxY-margin);
 
-  yesSize = 18 + current * 4;
-  yes.style.fontSize = yesSize + "px";
-  yes.style.padding = "14px 25px";
+  btn.style.position="fixed";
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+  btn.style.transform="none";
 }
 
-yes.addEventListener("click", () => {
-  current++;
+function resetButtonPositions(){
+  yesBtn.style.position="relative";
+  yesBtn.style.left="auto";
+  yesBtn.style.top="auto";
+  yesBtn.style.transform="none";
 
-  if (current >= stages.length) {
-    question.style.display = "none";
-    buttons.style.display = "none";
-    final.style.display = "block";
-    return;
+  noBtn.style.position="relative";
+  noBtn.style.left="auto";
+  noBtn.style.top="auto";
+  noBtn.style.transform="none";
+}
+
+function loadStage(){
+  resetButtonPositions();
+
+  const data=stages[current];
+
+  message.textContent=data.message;
+  yesBtn.textContent=data.yes;
+  noBtn.textContent=data.no;
+
+  [...progress.children].forEach((item,index)=>{
+    item.classList.toggle("active",index<=current);
+  });
+
+  if(current===3){
+
+    // အဆင့် ၄ မှာ ပြေးမယ်က ပတ်ပြေးမယ်
+    yesBtn.onpointerdown=function(e){
+      e.preventDefault();
+      moveButton(yesBtn);
+    };
+
+    yesBtn.onpointerenter=function(){
+      moveButton(yesBtn);
+    };
+
+    yesBtn.onclick=function(e){
+      e.preventDefault();
+      moveButton(yesBtn);
+    };
+
+    // မပြေးဘူးကတော့ နှိပ်လို့ရမယ်
+    noBtn.onpointerdown=null;
+    noBtn.onpointerenter=null;
+    noBtn.onclick=showFinal;
+
+  }else{
+
+    // အဆင့် ၁၊၂၊၃ မှာ ငြင်းတဲ့ခလုတ် ပတ်ပြေးမယ်
+    noBtn.onpointerdown=function(e){
+      e.preventDefault();
+      moveButton(noBtn);
+    };
+
+    noBtn.onpointerenter=function(){
+      moveButton(noBtn);
+    };
+
+    noBtn.onclick=function(e){
+      e.preventDefault();
+      moveButton(noBtn);
+    };
+
+    yesBtn.onpointerdown=null;
+    yesBtn.onpointerenter=null;
+
+    yesBtn.onclick=function(){
+      current++;
+      loadStage();
+    };
   }
-
-  showStage();
-});
-
-function runAway(e) {
-  e.preventDefault();
-
-  dodgeCount++;
-  yesSize += 4;
-
-  yes.style.fontSize = yesSize + "px";
-  yes.style.padding =
-    (14 + dodgeCount) + "px " + (25 + dodgeCount * 2) + "px";
-
-  no.classList.add("running");
-
-  const padding = 15;
-  const maxX = Math.max(padding, window.innerWidth - no.offsetWidth - padding);
-  const maxY = Math.max(padding, window.innerHeight - no.offsetHeight - padding);
-
-  no.style.left =
-    (padding + Math.random() * (maxX - padding)) + "px";
-
-  no.style.top =
-    (padding + Math.random() * (maxY - padding)) + "px";
 }
 
-no.addEventListener("pointerdown", runAway);
-no.addEventListener("pointerenter", runAway);
-no.addEventListener("click", runAway);
+function showFinal(){
+  game.innerHTML=`
+    <div class="tag">MISSION COMPLETED</div>
+    <div class="final">
+      🎉🤣❤️<br>
+      ပြီးပြီကွာ!<br>
+      စိန်ခေါ်ပွဲ အောင်မြင်သွားပြီ!
+    </div>
+    <button class="reset" onclick="location.reload()">
+      🔄 အစကနေ ပြန်စမယ်
+    </button>
+  `;
+}
 
-showStage();
+loadStage();
 </script>
 
 </body>
