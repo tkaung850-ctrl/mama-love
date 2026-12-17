@@ -4,332 +4,331 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Friendship Challenge ❤️</title>
+<title>Friendship Special 🖤</title>
 
 <style>
 *{box-sizing:border-box}
 
 body{
-  margin:0;
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  color:white;
-  background:linear-gradient(135deg,#160c38,#54256f,#b43e80,#312b82);
-  background-size:300% 300%;
-  animation:bg 10s ease infinite;
-  overflow:hidden;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:18px;
-}
-
-@keyframes bg{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 10%,#302719 0%,transparent 40%),
+ radial-gradient(ellipse at 90% 90%,#252016 0%,transparent 40%),
+ linear-gradient(135deg,#030303,#111,#050505);
+ overflow:hidden;
 }
 
 .card{
-  width:100%;
-  max-width:430px;
-  padding:28px 20px;
-  border:1px solid rgba(255,255,255,.3);
-  border-radius:28px;
-  background:rgba(255,255,255,.14);
-  backdrop-filter:blur(15px);
-  box-shadow:0 15px 50px rgba(0,0,0,.35);
-  text-align:center;
-  position:relative;
-  z-index:2;
+ width:100%;
+ max-width:430px;
+ padding:30px 20px;
+ text-align:center;
+ border-radius:25px;
+ background:linear-gradient(145deg,
+ rgba(255,255,255,.09),
+ rgba(255,255,255,.025));
+ border:1px solid rgba(212,175,55,.5);
+ backdrop-filter:blur(18px);
+ box-shadow:0 0 35px #d4af3720,0 20px 50px #000b;
+ position:relative;
+ z-index:2;
 }
 
-.tag{
-  color:#ffd7fa;
-  font-size:12px;
-  letter-spacing:3px;
+.logo{
+ color:#d4af37;
+ font-size:12px;
+ letter-spacing:4px;
+ margin-bottom:25px;
 }
 
-h1{
-  font-size:26px;
-  margin:12px 0;
-  text-shadow:0 3px 15px #ff70d0;
+h2{
+ color:#f5e6b8;
+ font-size:23px;
+ line-height:1.8;
+ text-shadow:0 0 15px #d4af3740;
+ min-height:110px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
 
-.progress{
-  display:flex;
-  gap:7px;
-  margin:25px 0;
+#progress{
+ display:flex;
+ gap:7px;
+ margin-bottom:20px;
 }
 
-.progress span{
-  height:6px;
-  flex:1;
-  border-radius:10px;
-  background:rgba(255,255,255,.2);
+.bar{
+ flex:1;
+ height:5px;
+ border-radius:10px;
+ background:#ffffff20;
 }
 
-.progress span.active{
-  background:#ff8bd8;
-  box-shadow:0 0 12px #ff8bd8;
+.bar.active{
+ background:linear-gradient(90deg,#b8860b,#ffe8a3);
+ box-shadow:0 0 10px #d4af37;
 }
 
-.message{
-  min-height:120px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:21px;
-  line-height:1.8;
-  padding:10px;
-  font-weight:bold;
-}
-
-.buttons{
-  position:relative;
-  height:65px;
-  margin-top:20px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
+#arena{
+ position:relative;
+ width:100%;
+ height:175px;
+ border:1px dashed #d4af3780;
+ border-radius:18px;
+ overflow:hidden;
+ background:#ffffff08;
 }
 
 button{
-  border:none;
-  border-radius:40px;
-  padding:14px 18px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-  box-shadow:0 5px 18px rgba(0,0,0,.25);
-  white-space:nowrap;
-  touch-action:manipulation;
+ border:1px solid #ffffff20;
+ border-radius:30px;
+ padding:13px 17px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ white-space:nowrap;
+ touch-action:none;
 }
 
 .yes{
-  background:linear-gradient(135deg,#ff78c9,#ff3d83);
-  color:white;
-  min-width:135px;
+ background:linear-gradient(135deg,#d4af37,#f8e7a1);
+ color:#17120a;
+ box-shadow:0 0 18px #d4af3740;
 }
 
 .no{
-  background:linear-gradient(135deg,#fff,#e5d9ff);
-  color:#552d78;
-  min-width:135px;
+ background:linear-gradient(135deg,#292929,#111);
+ color:#f5e6b8;
+ border:1px solid #b8860b;
+ box-shadow:0 0 15px #d4af3720;
 }
 
-#noBtn{
-  position:relative;
-  z-index:20;
-  touch-action:none;
+#message{
+ color:#e7cf8a;
+ font-weight:bold;
+ margin-top:20px;
 }
 
-#yesBtn{
-  position:relative;
-  z-index:5;
+.heart{
+ position:fixed;
+ bottom:-40px;
+ font-size:22px;
+ pointer-events:none;
+ animation:floatUp linear forwards;
+ z-index:1;
+ filter:drop-shadow(0 0 7px #d4af37);
 }
 
-.decor{
-  position:fixed;
-  font-size:25px;
-  opacity:.7;
-  animation:float 5s ease-in-out infinite;
-  pointer-events:none;
+@keyframes floatUp{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
 }
 
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(0)}
-  50%{transform:translateY(-25px) rotate(15deg)}
+.footer{
+ color:#9d8955;
+ font-size:10px;
+ letter-spacing:3px;
+ margin-top:25px;
 }
-
-.final{
-  font-size:27px;
-  line-height:1.9;
-  animation:pop .8s ease;
-}
-
-@keyframes pop{
-  from{transform:scale(.5);opacity:0}
-  to{transform:scale(1);opacity:1}
-}
-
-.reset{
-  background:white;
-  color:#7c348b;
-  margin-top:25px;
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="decor" style="top:8%;left:8%">💗</div>
-<div class="decor" style="top:15%;right:10%">✨</div>
-<div class="decor" style="bottom:12%;left:12%">🌸</div>
-<div class="decor" style="bottom:10%;right:9%">💖</div>
-<div class="decor" style="top:48%;left:3%">⭐</div>
-<div class="decor" style="top:65%;right:4%">💕</div>
+<div class="card">
+ <div class="logo">✦ FRIENDSHIP SPECIAL ✦</div>
 
-<div class="card" id="game">
+ <div id="progress"></div>
 
-  <div class="tag">SPECIAL FRIENDSHIP GAME</div>
-  <h1>သူငယ်ချင်း စိန်ခေါ်ပွဲ ❤️</h1>
+ <h2 id="question"></h2>
 
-  <div class="progress" id="progress">
-    <span class="active"></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+ <div id="arena">
+  <button id="yesBtn" class="yes"></button>
+  <button id="noBtn" class="no"></button>
+ </div>
 
-  <div class="message" id="message">
-    ငါတို့နှစ်ယောက် ခင်လာတာ ကြာပြီနော်။ ဟုတ်တယ်မလား။
-  </div>
+ <div id="message"></div>
 
-  <div class="buttons" id="buttons">
-    <button class="yes" id="yesBtn">ဟုတ်တယ် ❤️</button>
-    <button class="no" id="noBtn">မဟုတ်ဘူး 🙈</button>
-  </div>
-
+ <div class="footer">BLACK • GOLD • FOREVER</div>
 </div>
 
 <script>
 const stages=[
  {
-  message:"ငါတို့နှစ်ယောက် ခင်လာတာ ကြာပြီနော်။ ဟုတ်တယ်မလား။",
+  q:"ငါတို့နှစ်ယောက် ခင်လာတာ ကြာပြီနော်။ ဟုတ်တယ်မလား။",
   yes:"ဟုတ်တယ် ❤️",
   no:"မဟုတ်ဘူး 🙈"
  },
  {
-  message:"ဒါဆို သူငယ်ချင်းဖြစ်တာ ကြာပြီဆိုတဲ့ အထိမ်းအမှတ်နဲ့ ငါနဲ့ ဖင်ခံပါလားကွာ။ 😈",
+  q:"ဒါဆို သူငယ်ချင်းဖြစ်တာ ကြာပြီဆိုတဲ့ အထိမ်းအမှတ်နဲ့ ငါနဲ့ ဖင်ခံပါလားကွာ။ 😈",
   yes:"ခံမယ် ❤️",
   no:"မခံဘူး 🙈"
  },
  {
-  message:"အခုခံမလား နောက်မှခံမလားကွာ။ 🤣",
+  q:"အခုခံမလား နောက်မှခံမလားကွာ။ 🤣",
   yes:"ခံမယ် ❤️",
   no:"မခံဘူး 🙈"
  },
  {
-  message:"အဲ့ဒါဆို ငါလာပြီကွာ… 🤣",
+  q:"အဲ့ဒါဆို ငါလာပြီကွာ… 🤣",
   yes:"ပြေးမယ် 🏃",
   no:"မပြေးဘူး 😈"
  }
 ];
 
 let current=0;
+let moving=false;
 
-const message=document.getElementById("message");
-const yesBtn=document.getElementById("yesBtn");
-const noBtn=document.getElementById("noBtn");
+const arena=document.getElementById("arena");
+const yes=document.getElementById("yesBtn");
+const no=document.getElementById("noBtn");
+const question=document.getElementById("question");
 const progress=document.getElementById("progress");
-const game=document.getElementById("game");
+const message=document.getElementById("message");
+
+function place(btn,x,y){
+ const maxX=Math.max(0,arena.clientWidth-btn.offsetWidth);
+ const maxY=Math.max(0,arena.clientHeight-btn.offsetHeight);
+
+ btn.style.left=Math.max(0,Math.min(x,maxX))+"px";
+ btn.style.top=Math.max(0,Math.min(y,maxY))+"px";
+}
+
+function resetButtons(){
+ yes.style.position="absolute";
+ no.style.position="absolute";
+ yes.style.transform="none";
+ no.style.transform="none";
+
+ const gap=10;
+ const total=yes.offsetWidth+no.offsetWidth+gap;
+ const start=Math.max(0,(arena.clientWidth-total)/2);
+ const y=(arena.clientHeight-Math.max(
+  yes.offsetHeight,no.offsetHeight
+ ))/2;
+
+ place(yes,start,y);
+ place(no,start+yes.offsetWidth+gap,y);
+
+ moving=false;
+}
 
 function moveButton(btn){
-  const margin=12;
-  const maxX=window.innerWidth-btn.offsetWidth-margin;
-  const maxY=window.innerHeight-btn.offsetHeight-margin;
+ if(moving)return;
+ moving=true;
 
-  const x=margin+Math.random()*Math.max(0,maxX-margin);
-  const y=margin+Math.random()*Math.max(0,maxY-margin);
+ const maxX=Math.max(0,arena.clientWidth-btn.offsetWidth);
+ const maxY=Math.max(0,arena.clientHeight-btn.offsetHeight);
 
-  btn.style.position="fixed";
-  btn.style.left=x+"px";
-  btn.style.top=y+"px";
-  btn.style.transform="none";
+ place(btn,Math.random()*maxX,Math.random()*maxY);
+
+ setTimeout(()=>moving=false,150);
 }
 
-function resetButtonPositions(){
-  yesBtn.style.position="relative";
-  yesBtn.style.left="auto";
-  yesBtn.style.top="auto";
-  yesBtn.style.transform="none";
+function render(){
+ message.textContent="";
+ progress.innerHTML="";
 
-  noBtn.style.position="relative";
-  noBtn.style.left="auto";
-  noBtn.style.top="auto";
-  noBtn.style.transform="none";
+ stages.forEach((stage,i)=>{
+  const bar=document.createElement("div");
+  bar.className="bar"+(i<=current?" active":"");
+  progress.appendChild(bar);
+ });
+
+ question.textContent=stages[current].q;
+ yes.textContent=stages[current].yes;
+ no.textContent=stages[current].no;
+
+ resetButtons();
+
+ if(current===3){
+
+  // အဆင့် ၄ မှာ ပြေးမယ်ကပဲ ရှောင်ပြေးမယ်
+  yes.onclick=null;
+
+  yes.onpointerdown=e=>{
+   e.preventDefault();
+   moveButton(yes);
+  };
+
+  yes.onpointerenter=e=>{
+   if(e.pointerType==="mouse")moveButton(yes);
+  };
+
+  // မပြေးဘူးက မရွှေ့ဘဲ နှိပ်လို့ရမယ်
+  no.onclick=finish;
+  no.onpointerdown=null;
+  no.onpointerenter=null;
+
+ }else{
+
+  yes.onclick=()=>{
+   current++;
+   render();
+  };
+
+  no.onclick=null;
+
+  no.onpointerdown=e=>{
+   e.preventDefault();
+   moveButton(no);
+  };
+
+  no.onpointerenter=e=>{
+   if(e.pointerType==="mouse")moveButton(no);
+  };
+ }
 }
 
-function loadStage(){
-  resetButtonPositions();
+function finish(){
+ progress.style.display="none";
 
-  const data=stages[current];
+ question.innerHTML=
+  "ဟားဟား 🤣❤️<br><br>"+
+  "မင်းကို စနောက်တာပါကွာ။<br>"+
+  "ချစ်တဲ့သူငယ်ချင်းလေး ❤️";
 
-  message.textContent=data.message;
-  yesBtn.textContent=data.yes;
-  noBtn.textContent=data.no;
+ arena.innerHTML=
+  '<button class="yes" onclick="location.reload()" '+
+  'style="position:absolute;left:50%;top:50%;'+
+  'transform:translate(-50%,-50%)">'+
+  'အစကပြန်စမယ် 🔄</button>';
 
-  [...progress.children].forEach((item,index)=>{
-    item.classList.toggle("active",index<=current);
-  });
-
-  if(current===3){
-
-    // အဆင့် ၄ မှာ ပြေးမယ်က ပတ်ပြေးမယ်
-    yesBtn.onpointerdown=function(e){
-      e.preventDefault();
-      moveButton(yesBtn);
-    };
-
-    yesBtn.onpointerenter=function(){
-      moveButton(yesBtn);
-    };
-
-    yesBtn.onclick=function(e){
-      e.preventDefault();
-      moveButton(yesBtn);
-    };
-
-    // မပြေးဘူးကတော့ နှိပ်လို့ရမယ်
-    noBtn.onpointerdown=null;
-    noBtn.onpointerenter=null;
-    noBtn.onclick=showFinal;
-
-  }else{
-
-    // အဆင့် ၁၊၂၊၃ မှာ ငြင်းတဲ့ခလုတ် ပတ်ပြေးမယ်
-    noBtn.onpointerdown=function(e){
-      e.preventDefault();
-      moveButton(noBtn);
-    };
-
-    noBtn.onpointerenter=function(){
-      moveButton(noBtn);
-    };
-
-    noBtn.onclick=function(e){
-      e.preventDefault();
-      moveButton(noBtn);
-    };
-
-    yesBtn.onpointerdown=null;
-    yesBtn.onpointerenter=null;
-
-    yesBtn.onclick=function(){
-      current++;
-      loadStage();
-    };
-  }
+ message.textContent="💕 အချစ်ဆုံးသူငယ်ချင်း 💕";
 }
 
-function showFinal(){
-  game.innerHTML=`
-    <div class="tag">MISSION COMPLETED</div>
-    <div class="final">
-      🎉🤣❤️<br>
-      ပြီးပြီကွာ!<br>
-      စိန်ခေါ်ပွဲ အောင်မြင်သွားပြီ!
-    </div>
-    <button class="reset" onclick="location.reload()">
-      🔄 အစကနေ ပြန်စမယ်
-    </button>
-  `;
+function createHearts(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["✨","💛","⭐","✦","🤎"][
+  Math.floor(Math.random()*5)
+ ];
+
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
 }
 
-loadStage();
+setInterval(createHearts,700);
+
+window.addEventListener("resize",()=>{
+ if(arena.contains(yes)&&arena.contains(no)){
+  resetButtons();
+ }
+});
+
+render();
 </script>
 
 </body>
