@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Someone Special 💜</title>
+<title>HORROR PRANK 👁️</title>
 
 <style>
 *{box-sizing:border-box}
@@ -12,303 +12,319 @@
 body{
  margin:0;
  min-height:100vh;
+ background:#080000;
+ color:white;
+ font-family:Arial,sans-serif;
  display:flex;
  justify-content:center;
  align-items:center;
- padding:18px;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#10152f,#27245b,#51447d,#192d48);
- background-size:300% 300%;
- animation:bg 12s ease infinite;
- color:white;
+ overflow:hidden;
+ transition:.4s;
 }
 
-@keyframes bg{
- 0%{background-position:0% 50%}
- 50%{background-position:100% 50%}
- 100%{background-position:0% 50%}
+body.scary{
+ background:#250000;
+ animation:shake .15s infinite;
 }
 
-.card{
- width:100%;
- max-width:430px;
- padding:27px 20px;
- border-radius:28px;
+@keyframes shake{
+ 0%{transform:translate(0)}
+ 25%{transform:translate(2px,-2px)}
+ 50%{transform:translate(-2px,2px)}
+ 75%{transform:translate(2px,2px)}
+ 100%{transform:translate(0)}
+}
+
+.container{
+ width:92%;
+ max-width:420px;
+ background:#130707;
+ border:1px solid #8b0000;
+ border-radius:20px;
+ padding:25px 18px;
  text-align:center;
- background:rgba(255,255,255,.10);
- border:1px solid rgba(255,255,255,.25);
- box-shadow:0 20px 60px #0006;
- backdrop-filter:blur(15px);
+ box-shadow:0 0 30px #790000;
+ position:relative;
 }
 
-h2{
- color:#f5d98b;
- font-size:25px;
- margin:5px 0 20px;
+h1{
+ color:#ff2222;
+ font-size:30px;
+ text-shadow:0 0 15px red;
 }
 
-#progress{
- color:#e4d6ff;
- font-size:15px;
- font-weight:bold;
- margin-bottom:22px;
+.progress{
+ height:9px;
+ background:#333;
+ border-radius:20px;
+ overflow:hidden;
+ margin:20px 0;
 }
 
 .bar{
- width:100%;
- height:7px;
- background:#ffffff25;
- border-radius:20px;
- overflow:hidden;
- margin-bottom:25px;
+ height:100%;
+ width:0%;
+ background:red;
+ transition:.4s;
 }
 
-#barFill{
- width:10%;
- height:100%;
- background:linear-gradient(90deg,#c7a6ff,#f5d98b);
- transition:width .4s;
+#level{
+ color:#ff5555;
+ font-size:14px;
 }
 
 #question{
- min-height:120px;
+ font-size:21px;
+ line-height:1.7;
+ min-height:100px;
  display:flex;
- align-items:center;
  justify-content:center;
- color:#fff;
- font-size:22px;
- font-weight:bold;
- line-height:1.8;
+ align-items:center;
 }
 
-#arena{
+.buttons{
  position:relative;
- width:100%;
- height:145px;
+ height:125px;
  margin-top:15px;
- border:1px dashed #cbb8ff;
- border-radius:20px;
- background:#ffffff0b;
- overflow:hidden;
 }
 
 button{
- position:absolute;
- width:43%;
- max-width:160px;
- min-width:115px;
- padding:14px 8px;
- border:0;
- border-radius:30px;
- font-size:16px;
+ border:none;
+ border-radius:12px;
+ padding:14px 22px;
+ font-size:17px;
  font-weight:bold;
  cursor:pointer;
- box-shadow:0 5px 18px #0004;
- transition:left .25s,top .25s,transform .2s;
 }
 
-button:active{
- transform:scale(.94);
+#yes{
+ background:#b00000;
+ color:white;
+ position:absolute;
+ left:8%;
+ top:15px;
+ width:38%;
 }
 
-#yesBtn{
- background:linear-gradient(135deg,#f6df9c,#d5b45e);
- color:#282044;
-}
-
-#noBtn{
- background:linear-gradient(135deg,#c9b5ff,#8973d4);
- color:#211b46;
+#no{
+ background:#292929;
+ color:white;
+ position:absolute;
+ right:8%;
+ top:15px;
+ width:38%;
+ transition:transform .12s;
 }
 
 #message{
+ color:#ff5555;
+ font-size:14px;
+ min-height:30px;
+}
+
+#final{
  display:none;
- margin-top:20px;
- color:#f5d98b;
- font-size:20px;
- line-height:1.9;
+}
+
+.ghost{
+ font-size:100px;
+ animation:ghost 1s infinite alternate;
+ filter:drop-shadow(0 0 20px red);
+}
+
+@keyframes ghost{
+ from{transform:scale(.9)}
+ to{transform:scale(1.15)}
+}
+
+.finaltext{
+ color:red;
+ font-size:25px;
  font-weight:bold;
+ text-shadow:0 0 15px red;
 }
 
-.small{
- color:#d5c9ef;
- font-size:13px;
- margin-top:22px;
+input{
+ width:90%;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid red;
+ background:#190909;
+ color:white;
+ font-size:16px;
+ text-align:center;
+ margin:12px 0;
 }
 
-.heart{
- position:fixed;
- bottom:-30px;
- font-size:20px;
- opacity:.7;
- animation:floatUp 8s linear infinite;
- pointer-events:none;
+#start{
+ background:#a00000;
+ color:white;
+ width:90%;
 }
 
-@keyframes floatUp{
- to{
-  transform:translateY(-110vh) rotate(360deg);
-  opacity:0;
- }
+#restart{
+ background:#a00000;
+ color:white;
+ margin-top:15px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="container" id="game">
 
- <h2>✦ For Someone Special ✦</h2>
+<h1>👁️ HORROR TEST</h1>
+<p>မင်းရဲ့သတ္တိကို စမ်းသပ်မယ်...</p>
 
- <div id="progress">အဆင့် ၁ / ၁၀</div>
+<input id="friend" placeholder="သူငယ်ချင်းနာမည်ထည့်ပါ">
 
- <div class="bar">
-  <div id="barFill"></div>
- </div>
+<button id="start" onclick="startGame()">
+စတင်မယ် 😈
+</button>
 
- <div id="question">
-  မင်းကို မေးစရာလေးတစ်ခုရှိတယ်။ ဖြေပေးမလား။ 🥺
- </div>
+<div id="play" style="display:none">
 
- <div id="arena">
-  <button id="yesBtn">YES ❤️</button>
-  <button id="noBtn">NO 🙈</button>
- </div>
+<div id="level">LEVEL 1 / 10</div>
 
- <div id="message"></div>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
 
- <p class="small">A little question for you... ✨</p>
+<div id="question"></div>
+
+<div class="buttons" id="buttons">
+<button id="yes" onclick="nextLevel()">ဟုတ်တယ် ❤️</button>
+<button id="no">မဟုတ်ဘူး 🙈</button>
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<div id="final">
+<div class="ghost">👹</div>
+<div class="finaltext">ငါ မင်းကို တွေ့နေတယ်...</div>
+<h2 id="friendName"></h2>
+<p>နောက်ကို လှည့်မကြည့်နဲ့...</p>
+<p style="color:#ff3333">၃... ၂... ၁...</p>
+<div style="font-size:35px">💀👁️💀</div>
+<h1>HAHAHAHA 😂</h1>
+<p>မင်းကို စနောက်တာပါကွာ!</p>
+<button id="restart" onclick="location.reload()">
+ပြန်စမယ် 🔄
+</button>
+</div>
 
 </div>
 
 <script>
 
 const questions=[
- "မင်းကို မေးစရာလေးတစ်ခုရှိတယ်။ ဖြေပေးမလား။ 🥺",
-
- "မင်းနဲ့စကားပြောရတဲ့အချိန်တွေက ငါ့အတွက် ပျော်စရာကောင်းတယ်ဆိုတာ သိလား။ 😊",
-
- "မင်းဆီက Message လေးတစ်ခုရရင် ငါပြုံးမိတတ်တယ်။ အဲ့ဒါ ဘာကြောင့်လဲလို့ ထင်လဲ။ 🙈",
-
- "မင်းနဲ့စကားမပြောရတဲ့နေ့တွေဆို တစ်ခုခုလိုနေသလို ခံစားရတယ်။ 🥹",
-
- "တစ်ခါတလေ မင်းကို သူငယ်ချင်းထက် ပိုပြီး ချစ်မိနေပြီလားလို့ ကိုယ့်ကိုယ်ကို မေးမိတယ်။ 💗",
-
- "မင်းပျော်နေတဲ့အချိန်မှာ အတူရယ်မောပေးချင်တယ်။ မင်းဝမ်းနည်းနေတဲ့အချိန်မှာလည်း အနားမှာရှိပေးချင်တယ်။ မင်းရဲ့နေ့ရက်တိုင်းမှာ ငါလည်း အရေးပါတဲ့သူလေးတစ်ယောက် ဖြစ်ချင်တယ်။ ❤️",
-
- "မင်းဘေးမှာ အမြဲရှိပေးပြီး ပျော်ရွှင်မှုတွေ မျှဝေပေးချင်တယ်။ အဲ့လိုလူတစ်ယောက်ကို မင်းလက်ခံနိုင်မလား။ 🥺",
-
- "ငါ မင်းကို သာမန်သူငယ်ချင်းတစ်ယောက်လိုပဲ မမြင်တော့ဘူးဆိုရင် မင်း ဘယ်လိုထင်မလဲ။ 💞",
-
- "ငါ့ရင်ထဲမှာ မင်းအတွက် အထူးနေရာလေးတစ်ခု ရှိနေပြီ။ မင်းကို ရိုးရိုးသားသား ရင်ဖွင့်ချင်တယ်။ 🌹",
-
- "ငါ့ရဲ့ချစ်သူလေး ဖြစ်ပေးနိုင်မလား။ 🥺💍"
+"မင်းအခု တစ်ယောက်တည်းရှိနေတာလား?",
+"အခန်းထဲမှာ တခြားသူမရှိဘူးနော်?",
+"နောက်ကအသံကြားရင် လှည့်ကြည့်ရဲလား?",
+"မင်းအခန်းတံခါး ပိတ်ထားလား?",
+"အမှောင်ထဲမှာ နေရဲလား?",
+"မင်းကို တစ်ယောက်ယောက်ကြည့်နေတယ်ဆိုရင်ရော?",
+"မင်းဖုန်းကို အခုဘယ်သူကိုင်ထားတာလဲ?",
+"မင်းနောက်မှာ ဘယ်သူရှိလဲ သိချင်လား?",
+"နောက်ဆုံးမေးခွန်းကို ဖြေရဲလား?",
+"မင်းအခုထိ မကြောက်သေးဘူးလား?"
 ];
 
-let step=0;
+let level=0;
+let name="သူငယ်ချင်း";
 
-const yes=document.getElementById("yesBtn");
-const no=document.getElementById("noBtn");
-const arena=document.getElementById("arena");
-const question=document.getElementById("question");
-const progress=document.getElementById("progress");
-const barFill=document.getElementById("barFill");
-const message=document.getElementById("message");
+const no=document.getElementById("no");
+const buttons=document.getElementById("buttons");
 
-let yesX=0;
-let noX=0;
-let buttonY=48;
+function startGame(){
 
-function setPositions(){
- const width=arena.clientWidth;
- const buttonWidth=yes.offsetWidth;
+ name=document.getElementById("friend").value.trim() || "သူငယ်ချင်း";
 
- yesX=width*.06;
- noX=width-buttonWidth-width*.06;
+ document.getElementById("start").style.display="none";
+ document.getElementById("friend").style.display="none";
+ document.getElementById("play").style.display="block";
 
- buttonY=(arena.clientHeight-yes.offsetHeight)/2;
-
- yes.style.left=yesX+"px";
- yes.style.top=buttonY+"px";
-
- no.style.left=noX+"px";
- no.style.top=buttonY+"px";
-}
-
-function swapButtons(){
- let temp=yesX;
- yesX=noX;
- noX=temp;
-
- yes.style.left=yesX+"px";
- no.style.left=noX+"px";
+ showQuestion();
 }
 
 function showQuestion(){
- question.textContent=questions[step];
 
- progress.textContent="အဆင့် "+(step+1)+" / ၁၀";
- barFill.style.width=((step+1)*10)+"%";
+ document.getElementById("level").innerText=
+ "LEVEL "+(level+1)+" / 10";
 
- yes.textContent="YES ❤️";
- no.textContent="NO 🙈";
+ document.getElementById("question").innerText=
+ questions[level];
 
- setPositions();
+ document.getElementById("bar").style.width=
+ (level*10)+"%";
+
+ document.getElementById("message").innerText="";
+
+ no.style.transform="translate(0,0)";
 }
 
-no.onclick=function(){
- swapButtons();
-};
+function moveNo(){
 
-yes.onclick=function(){
- if(step<9){
-  step++;
-  showQuestion();
- }else{
-  finish();
- }
-};
+ const maxX=buttons.clientWidth-no.offsetWidth;
+ const maxY=buttons.clientHeight-no.offsetHeight;
 
-function finish(){
- arena.style.display="none";
- progress.textContent="အဆင့် ၁၀ / ၁၀ ပြီးပါပြီ 💜";
- barFill.style.width="100%";
+ const x=Math.random()*maxX;
+ const y=Math.random()*maxY;
 
- question.textContent="ဒီအဖြေက ငါ့အတွက် အိပ်မက်လေးတစ်ခုပါ။ 🥹";
+ no.style.left=x+"px";
+ no.style.top=y+"px";
+ no.style.right="auto";
 
- message.style.display="block";
- message.innerHTML=
- "မင်းကို တကယ်ချစ်မိနေပြီ။ ❤️<br><br>"+
- "ငါ့ရဲ့ချစ်သူလေး ဖြစ်ပေးနိုင်မလား။ 💍<br><br>"+
- "မင်းရဲ့အဖြေကို ဘယ်လိုပဲဖြစ်ဖြစ်<br>"+
- "လေးစားပြီး လက်ခံပေးပါမယ်။<br><br>"+
- "မင်းကို အမြဲတန်ဖိုးထားနေမယ့်သူလေးပါ။ 💜";
+ document.getElementById("message").innerText=
+ "ဟားဟား... ငြင်းလို့မရဘူး 😈";
 }
 
-window.addEventListener("resize",()=>{
- if(arena.style.display!=="none"){
-  setPositions();
- }
+no.addEventListener("pointerenter",moveNo);
+
+no.addEventListener("touchstart",function(e){
+ e.preventDefault();
+ moveNo();
+},{passive:false});
+
+no.addEventListener("click",function(e){
+ e.preventDefault();
+ moveNo();
 });
 
-// Floating hearts
-function createHeart(){
- const heart=document.createElement("div");
- heart.className="heart";
- heart.textContent=["💜","✨","🤍","💫"][Math.floor(Math.random()*4)];
- heart.style.left=Math.random()*100+"vw";
- heart.style.animationDuration=(5+Math.random()*5)+"s";
- document.body.appendChild(heart);
+function nextLevel(){
 
- setTimeout(()=>heart.remove(),10000);
+ level++;
+
+ if(level>=10){
+  finish();
+  return;
+ }
+
+ if(level>=5){
+  document.body.classList.add("scary");
+ }
+
+ showQuestion();
 }
 
-setInterval(createHeart,900);
+function finish(){
 
-showQuestion();
+ document.getElementById("play").style.display="none";
+ document.getElementById("final").style.display="block";
+
+ document.getElementById("friendName").innerText=
+ name+"... မင်းကို စနောက်လိုက်တာ 😂";
+
+ document.getElementById("bar").style.width="100%";
+
+ document.body.classList.remove("scary");
+ document.body.style.background="#000";
+}
 
 </script>
 
 </body>
 </html>
-
